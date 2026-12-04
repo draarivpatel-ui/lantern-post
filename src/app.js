@@ -395,6 +395,10 @@ function updateStoryPanel() {
 
   elements.storyPanel.hidden = !show;
   if (!show) {
+    const activeElement = document.activeElement;
+    if (activeElement && elements.storyPanel.contains(activeElement)) {
+      elements.canvas.focus();
+    }
     lastNarrativeKey = 'hidden';
     return;
   }

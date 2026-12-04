@@ -357,3 +357,34 @@ test('sound toggle pressed state means sound is enabled', () => {
   assert.match(html, /id="muteButton" type="button" aria-pressed="true">Sound on/);
   assert.match(app, /aria-pressed', String\(!audio\.muted\)/);
 });
+
+test('title screen heading is not followed by a tagline or helper line', () => {
+  const html = projectFile('index.html');
+  assert.ok(!/<h2 id="titleHeading">[^<]+<\/h2>\s*<p class="panel-copy">/.test(html));
+});
+
+test('story panel returns keyboard focus to the canvas when it closes', () => {
+  const app = projectFile('src/app.js');
+  assert.match(app, /elements\.storyPanel\.contains\(activeElement\)/);
+  assert.match(app, /elements\.canvas\.focus\(\)/);
+});
+
+test('mobile overlay panels can use viewport height instead of clipping inside the game frame', () => {
+  const css = projectFile('styles.css');
+  const mobileBlock = css.slice(css.indexOf('@media (max-width: 760px)'));
+  assert.match(mobileBlock, /\.overlay-panel\s*\{[^}]*position:\s*fixed/s);
+  assert.match(mobileBlock, /\.overlay-panel\s*\{[^}]*max-height:\s*calc\(100dvh - 24px\)/s);
+});
+
+test('gallery screenshots are crisp PNG files at the committed dimensions', () => {
+  for (const [path, width, height] of [
+    ['docs/preview-desktop.png', 1600, 1000],
+    ['docs/preview-mobile.png', 780, 1688]
+  ]) {
+    const image = readFileSync(new URL(`../${path}`, import.meta.url));
+    assert.equal(image[0], 0x89, `${path} is not a PNG`);
+    assert.equal(image.subarray(1, 4).toString('ascii'), 'PNG');
+    assert.equal(image.readUInt32BE(16), width, `${path} width`);
+    assert.equal(image.readUInt32BE(20), height, `${path} height`);
+  }
+});

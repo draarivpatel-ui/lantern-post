@@ -456,7 +456,10 @@ textarea {
   }
 
   .overlay-panel {
-    width: calc(100% - 22px);
+    position: fixed;
+    width: min(420px, calc(100vw - 24px));
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
     padding: 18px;
   }
 

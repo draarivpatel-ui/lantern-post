@@ -157,6 +157,15 @@ test('holding right moves the player right', () => {
   assert.ok(state.player.vx > 0);
 });
 
+test('horizontal movement applies the tuned speed exactly once per fixed step', () => {
+  const state = createGame();
+  startGame(state);
+  const startX = state.player.x;
+  step(state, { right: true }, 60);
+  const expectedX = startX + WORLD.playerSpeed * WORLD.fixedStep * 60;
+  assert.ok(Math.abs(state.player.x - expectedX) < 0.000001, `expected ${expectedX}, got ${state.player.x}`);
+});
+
 test('holding left moves the player left and changes facing', () => {
   const state = createGame();
   startGame(state);
