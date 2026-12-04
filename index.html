@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#141b35">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; media-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'">
+  <meta name="description" content="LanternPost is a four minute interactive holiday gift game about carrying warm memories through a snowy neighborhood.">
+  <title>LanternPost</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <main class="shell" aria-labelledby="gameTitle">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">A four minute interactive gift game</p>
+        <h1 id="gameTitle">LanternPost</h1>
+      </div>
+      <div class="top-actions" aria-label="Game controls">
+        <button class="ui-button" id="muteButton" type="button" aria-pressed="false">Sound on</button>
+        <button class="ui-button" id="restartButton" type="button">Restart</button>
+      </div>
+    </header>
+
+    <section class="game-frame" aria-label="LanternPost game area">
+      <canvas id="gameCanvas" width="960" height="540" tabindex="0" role="img" aria-label="A snowy neighborhood lane at dusk with warm paper lanterns" aria-describedby="controlHelp"></canvas>
+
+      <div class="hud" aria-live="polite">
+        <div>
+          <span class="hud-label">Objective</span>
+          <p id="objectiveText">Personalize the gift, then begin the lantern walk.</p>
+        </div>
+        <div class="hud-progress">
+          <span id="progressText">0 of 4 memories, 0 of 4 lanterns</span>
+          <span id="hintText">WASD or arrows to walk. Space or Enter to interact.</span>
+        </div>
+      </div>
+
+      <div class="toast" id="toastText" aria-live="polite"></div>
+
+      <section class="overlay-panel title-panel" id="titlePanel" aria-labelledby="titleHeading">
+        <p class="eyebrow">A playable holiday keepsake</p>
+        <h2 id="titleHeading">Make a lantern for someone dear</h2>
+        <p class="panel-copy">Walk through a quiet snowy neighborhood, gather four warm memories, light four paper lanterns, and deliver a personalized keepsake card before the evening ends.</p>
+        <div class="personalization-grid">
+          <label for="recipientInput">Recipient
+            <input id="recipientInput" name="recipient" type="text" maxlength="48" value="Grandma" autocomplete="off">
+          </label>
+          <label for="senderInput">From
+            <input id="senderInput" name="sender" type="text" maxlength="48" value="With love" autocomplete="off">
+          </label>
+          <label class="wide" for="dedicationInput">Dedication
+            <textarea id="dedicationInput" name="dedication" maxlength="220" rows="3">For all the winters you made warm, this little light is for you.</textarea>
+          </label>
+        </div>
+        <button class="primary-button" id="startButton" type="button">Begin the lantern walk</button>
+        <p class="small-note" id="controlHelp">Keyboard: WASD or arrows to walk, Space or Enter to interact. Touch: use the D pad, or tap near a glowing object.</p>
+      </section>
+
+      <section class="overlay-panel story-panel" id="storyPanel" hidden aria-labelledby="storyTitle" aria-live="polite">
+        <p class="eyebrow" id="storyKicker">Memory</p>
+        <h2 id="storyTitle">Memory title</h2>
+        <p class="panel-copy" id="storyText">Memory text</p>
+        <p class="small-note" id="storyProgress"></p>
+        <button class="primary-button" id="storyContinueButton" type="button">Continue</button>
+      </section>
+
+      <section class="overlay-panel keepsake-panel" id="keepsakePanel" hidden aria-labelledby="keepsakeTitle" aria-live="polite">
+        <p class="eyebrow">The finished gift</p>
+        <h2 id="keepsakeTitle">For someone dear</h2>
+        <div class="paper-lantern-card" aria-label="Personalized keepsake lantern card">
+          <div class="lantern-rib" aria-hidden="true"></div>
+          <ul id="keepsakeMemories"></ul>
+          <p id="keepsakeDedication"></p>
+          <p class="sender" id="keepsakeSender"></p>
+        </div>
+        <p class="small-note" id="completionStats"></p>
+        <div class="panel-actions">
+          <button class="primary-button" id="replayButton" type="button">Walk again</button>
+          <button class="ui-button" id="closeKeepsakeButton" type="button">Admire the lane</button>
+        </div>
+      </section>
+
+      <div class="touch-controls" aria-label="Touch controls">
+        <div class="dpad" aria-label="Movement pad">
+          <button class="pad-button pad-up" type="button" data-direction="up" aria-label="Move up">Up</button>
+          <button class="pad-button pad-left" type="button" data-direction="left" aria-label="Move left">Left</button>
+          <button class="pad-button pad-right" type="button" data-direction="right" aria-label="Move right">Right</button>
+          <button class="pad-button pad-down" type="button" data-direction="down" aria-label="Move down">Down</button>
+        </div>
+        <button class="interact-button" id="touchInteractButton" type="button" aria-label="Interact">Interact</button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      <p>Zero dependencies, offline friendly, and made to be shared with someone who once kept a porch light on for you.</p>
+    </footer>
+  </main>
+</body>
+</html>
