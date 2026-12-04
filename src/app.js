@@ -34,7 +34,6 @@ const elements = {
   dedicationInput: document.getElementById('dedicationInput'),
   startButton: document.getElementById('startButton'),
   storyPanel: document.getElementById('storyPanel'),
-  storyKicker: document.getElementById('storyKicker'),
   storyTitle: document.getElementById('storyTitle'),
   storyText: document.getElementById('storyText'),
   storyProgress: document.getElementById('storyProgress'),
@@ -310,7 +309,7 @@ function writeStoredMute(muted) {
 
 function updateMuteButton() {
   elements.muteButton.textContent = audio.muted ? 'Sound off' : 'Sound on';
-  elements.muteButton.setAttribute('aria-pressed', String(audio.muted));
+  elements.muteButton.setAttribute('aria-pressed', String(!audio.muted));
 }
 
 function observePhaseEffects() {
@@ -357,7 +356,6 @@ function updateHud() {
 
 function updateStoryPanel() {
   let key = 'hidden';
-  let kicker = '';
   let title = '';
   let text = '';
   let progress = '';
@@ -370,7 +368,6 @@ function updateStoryPanel() {
     } else {
       const index = MEMORY_DEFS.findIndex((item) => item.id === memory.id) + 1;
       key = `memory:${memory.id}`;
-      kicker = `Memory ${index} of ${MEMORY_DEFS.length}`;
       title = memory.title;
       text = memory.text;
       progress = 'Press Space, Enter, tap, or Continue to tuck this memory away.';
@@ -382,7 +379,6 @@ function updateStoryPanel() {
     } else {
       const index = LANTERN_DEFS.findIndex((item) => item.id === lantern.id) + 1;
       key = `lantern:${lantern.id}`;
-      kicker = `Lantern ${index} of ${LANTERN_DEFS.length}`;
       title = lantern.name;
       text = lantern.text;
       progress = 'Press Space, Enter, tap, or Continue to let the light rise.';
@@ -390,7 +386,6 @@ function updateStoryPanel() {
   } else if (state.phase === 'finale') {
     const step = getFinaleStep(state);
     key = `finale:${step.index}`;
-    kicker = `Keepsake step ${step.index + 1} of ${step.total}`;
     title = step.title;
     text = step.text;
     progress = 'Press Space, Enter, tap, or Continue to fold the next part of the gift.';
@@ -405,7 +400,6 @@ function updateStoryPanel() {
   }
 
   if (key !== lastNarrativeKey) {
-    elements.storyKicker.textContent = kicker;
     elements.storyTitle.textContent = title;
     elements.storyText.textContent = text;
     elements.storyProgress.textContent = progress;

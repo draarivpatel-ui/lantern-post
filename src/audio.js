@@ -74,7 +74,15 @@ export class LanternPostAudio {
       if (!this.context) {
         return;
       }
+      const maxCatchupSeconds = 1.2;
       while (this.nextNoteTime < this.context.currentTime + 0.48) {
+        const oldestUsefulTime = this.context.currentTime - maxCatchupSeconds;
+        if (this.nextNoteTime < oldestUsefulTime) {
+          const skippedSteps = Math.ceil((oldestUsefulTime - this.nextNoteTime) / this.noteLength);
+          this.step += skippedSteps;
+          this.nextNoteTime += skippedSteps * this.noteLength;
+          continue;
+        }
         this.scheduleStep(this.step, this.nextNoteTime);
         this.step += 1;
         this.nextNoteTime += this.noteLength;

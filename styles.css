@@ -64,15 +64,6 @@ textarea:focus-visible {
   margin-bottom: 12px;
 }
 
-.eyebrow {
-  margin: 0 0 4px;
-  color: var(--amber);
-  font-size: 0.77rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
 h1,
 h2 {
   margin: 0;

@@ -343,3 +343,17 @@ test('README documents controls personalization tests and architecture', () => {
   assert.match(readme, /npm test/);
   assert.match(readme, /Fixed timestep deterministic simulation/);
 });
+
+test('game screens do not use eyebrow or kicker labels above headings', () => {
+  for (const path of ['index.html', 'styles.css', 'src/app.js']) {
+    const source = projectFile(path);
+    assert.ok(!/eyebrow|kicker/i.test(source), `${path} contains an eyebrow or kicker label`);
+  }
+});
+
+test('sound toggle pressed state means sound is enabled', () => {
+  const html = projectFile('index.html');
+  const app = projectFile('src/app.js');
+  assert.match(html, /id="muteButton" type="button" aria-pressed="true">Sound on/);
+  assert.match(app, /aria-pressed', String\(!audio\.muted\)/);
+});
