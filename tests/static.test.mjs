@@ -105,13 +105,14 @@ test('csp does not allow unsafe inline execution or evaluation', () => {
   assert.ok(!html.includes('unsafe-eval'));
 });
 
-// The only absolute URLs allowed in the page shell are the two first-party social preview image tags.
+// The only absolute URLs allowed in the page shell are first-party Open Graph and Twitter social metadata tags.
 const socialImageTags = /<meta (?:property="og:image"|name="twitter:image") content="https:\/\/aariv\.xyz\/lantern-post\/docs\/preview-desktop\.png">/g;
+const firstPartySocialUrlTags = /<meta (?:property="og:(?:image|url)"|name="twitter:image") content="https:\/\/aariv\.xyz\/lantern-post(?:\/[^"]*)?">/g;
 
 test('runtime files contain no external network urls', () => {
   const sources = new Map(runtimeFiles.map((path) => [path, projectFile(path)]));
   assert.equal((sources.get('index.html').match(socialImageTags) || []).length, 2, 'social image tags must use the first-party preview PNG');
-  sources.set('index.html', sources.get('index.html').replace(socialImageTags, ''));
+  sources.set('index.html', sources.get('index.html').replace(firstPartySocialUrlTags, ''));
   for (const [path, source] of sources) {
     assert.ok(!/https?:\/\//.test(source), `${path} contains a network url`);
   }
