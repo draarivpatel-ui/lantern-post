@@ -199,9 +199,12 @@ test('touch targets meet a minimum forty four pixel size', () => {
   assert.match(css, /min-width: 78px/);
 });
 
-test('game frame disables browser touch scrolling over the canvas area', () => {
+test('game frame permits touch scrolling into overlay panels on small screens', () => {
   const css = projectFile('styles.css');
-  assert.match(css, /touch-action: none/);
+  assert.doesNotMatch(css, /touch-action:\s*none/);
+  assert.match(css, /\.game-frame\s*\{[^}]*touch-action:\s*manipulation/s);
+  assert.match(css, /canvas\s*\{[^}]*touch-action:\s*manipulation/s);
+  assert.match(css, /\.overlay-panel\s*\{[^}]*overflow:\s*auto/s);
 });
 
 test('source files do not use runtime randomness or wall clock time', () => {
